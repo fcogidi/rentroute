@@ -541,19 +541,32 @@ def test_mcp_cancellation_stops_before_next_route_call(monkeypatch: pytest.Monke
 
     async def exercise() -> None:
         async with Client(create_server()) as client:
-            with anyio.move_on_after(0.05):
-                await client.call_tool(
-                    "search_rentals",
-                    {
-                        "location": "Toronto",
-                        "destinations": [{"query": "Union"}],
-                        "source": "fake",
-                        "geocoder": "fakegeo",
-                        "router": "fakerouter",
-                    },
-                )
+            scope = None
+
+            async def call() -> None:
+                nonlocal scope
+                with anyio.CancelScope() as call_scope:
+                    scope = call_scope
+                    await client.call_tool(
+                        "search_rentals",
+                        {
+                            "location": "Toronto",
+                            "destinations": [{"query": "Union"}],
+                            "source": "fake",
+                            "geocoder": "fakegeo",
+                            "router": "fakerouter",
+                        },
+                    )
+
+            async with anyio.create_task_group() as task_group:
+                task_group.start_soon(call)
+                with anyio.fail_after(5):
+                    while not started.is_set():
+                        await anyio.sleep(0.01)
+                assert scope is not None
+                scope.cancel()
+
             await anyio.sleep(0.5)
-            assert started.is_set()
             assert len(calls) == 1
 
     anyio.run(exercise)
@@ -608,18 +621,31 @@ def test_mcp_plan_cancellation_stops_before_route_call(
 
     async def exercise() -> None:
         async with Client(create_server()) as client:
-            with anyio.move_on_after(0.05):
-                await client.call_tool(
-                    "plan_commute",
-                    {
-                        "origin": "Home",
-                        "destination": "Work",
-                        "geocoder": "fakegeo",
-                        "router": "fakerouter",
-                    },
-                )
+            scope = None
+
+            async def call() -> None:
+                nonlocal scope
+                with anyio.CancelScope() as call_scope:
+                    scope = call_scope
+                    await client.call_tool(
+                        "plan_commute",
+                        {
+                            "origin": "Home",
+                            "destination": "Work",
+                            "geocoder": "fakegeo",
+                            "router": "fakerouter",
+                        },
+                    )
+
+            async with anyio.create_task_group() as task_group:
+                task_group.start_soon(call)
+                with anyio.fail_after(5):
+                    while not started.is_set():
+                        await anyio.sleep(0.01)
+                assert scope is not None
+                scope.cancel()
+
             await anyio.sleep(0.5)
-            assert started.is_set()
             assert calls == []
 
     anyio.run(exercise)
