@@ -1,0 +1,85 @@
+{
+  "message": "Success",
+  "source": "realtor.ca",
+  "total": 9961,
+  "nextPage": true,
+  "resultCount": 2,
+  "searchResults": [
+    {
+      "id": "30595446",
+      "mlsNumber": "C14257820",
+      "url": "https://www.realtor.ca/real-estate/30595446/5102-125-blue-jays-way-toronto-waterfront-communities-waterfront-communities-c1",
+      "publicRemarks": "",
+      "address": {
+        "full": "5102 - 125 BLUE JAYS WAY|Toronto (Waterfront Communities), Ontario M5V0N5",
+        "longitude": "-79.3920341",
+        "latitude": "43.6457169",
+        "postalCode": "M5V0N5",
+        "province": "Ontario"
+      },
+      "price": null,
+      "priceUnformatted": null,
+      "type": "Single Family",
+      "property": {
+        "shortValue": "4.55K"
+      },
+      "building": {
+        "type": "Apartment",
+        "bedrooms": "3",
+        "bathroomTotal": "2",
+        "halfBaths": null,
+        "sizeInterior": "92.9023 m2",
+        "floorAreaMeasurements": [
+          {
+            "Area": "1000+ sqft",
+            "AreaUnformatted": "1000-1199 sqft",
+            "Type": "Square Footage",
+            "Source": "",
+            "MeasureUnitId": "1",
+            "TypeId": "1",
+            "SourceId": "0",
+            "SortBy": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "30595447",
+      "mlsNumber": "C14257824",
+      "url": "https://www.realtor.ca/real-estate/30595447/238-8-telegram-mews-toronto-waterfront-communities-waterfront-communities-c1",
+      "publicRemarks": "",
+      "address": {
+        "full": "238 - 8 TELEGRAM MEWS|Toronto (Waterfront Communities), Ontario M5V3V4",
+        "longitude": "-79.3948106",
+        "latitude": "43.640571",
+        "postalCode": "M5V3V4",
+        "province": "Ontario"
+      },
+      "price": null,
+      "priceUnformatted": null,
+      "type": "Single Family",
+      "property": {
+        "shortValue": "2K"
+      },
+      "building": {
+        "type": "Apartment",
+        "bedrooms": "1",
+        "bathroomTotal": "1",
+        "halfBaths": null,
+        "sizeInterior": "65.0316 m2",
+        "floorAreaMeasurements": [
+          {
+            "Area": "700+ sqft",
+            "AreaUnformatted": "700-799 sqft",
+            "Type": "Square Footage",
+            "Source": "",
+            "MeasureUnitId": "1",
+            "TypeId": "1",
+            "SourceId": "0",
+            "SortBy": "1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "kind": "search",
+  "status": "ok",
+  "query": {
+    "location": "Toronto",
+    "country": null,
+    "destinations": [
+      {
+        "query": "Union Station, Toronto",
+        "label": null,
+        "weight": 1.0
+      },
+      {
+        "query": "Toronto City Hall",
+        "label": null,
+        "weight": 1.0
+      }
+    ],
+    "depart": "09:00",
+    "date": "2026-12-20",
+    "timezone": "America/Toronto",
+    "max_rent": null,
+    "rent_currency": null,
+    "min_bedrooms": null,
+    "min_bathrooms": null,
+    "min_area": null,
+    "min_area_unit": null,
+    "property_type": null,
+    "keywords": [],
+    "max_commute_minutes": null,
+    "limit": 2,
+    "max_pages": 1,
+    "aggregation": "weighted_mean",
+    "route_call_cap": 50
+  },
+  "destinations": [
+    {
+      "query": "Union Station, Toronto",
+      "label": null,
+      "weight": 1.0,
+      "name": "Toronto Union Station",
+      "lat": 43.644154,
+      "lon": -79.37746999999999
+    },
+    {
+      "query": "Toronto City Hall",
+      "label": null,
+      "weight": 1.0,
+      "name": "Toronto City Hall",
+      "lat": 43.6530797,
+      "lon": -79.3837019
+    }
+  ],
+  "counts": {
+    "fetched": 200,
+    "after_filters": 200,
+    "selected": 2,
+    "routed": 2,
+    "route_calls": 4,
+    "route_call_budget": 50,
+    "final": 2
+  },
+  "errors": [],
+  "warnings": [],
+  "attributions": [
+    "Realtor.ca data via RealtyAPI (https://www.realtyapi.io)",
+    "Transitous (https://transitous.org/sources/); OpenStreetMap contributors (https://www.openstreetmap.org/copyright)"
+  ],
+  "ranked": [
+    {
+      "rank": 1,
+      "listing": {
+        "id": "30595475",
+        "source": "realtorca",
+        "url": "https://www.realtor.ca/real-estate/30595475/2210-2221-yonge-street-toronto-mount-pleasant-west",
+        "address": {
+          "display": "2210 - 2221 Yonge Street, Toronto",
+          "country": "CA",
+          "region": "Ontario",
+          "city": "Toronto",
+          "postal_code": "M4S2B4",
+          "unit": null
+        },
+        "latitude": 43.7061448,
+        "longitude": -79.3976991,
+        "rent": {
+          "amount": 2500.0,
+          "currency": "CAD",
+          "period": "month"
+        },
+        "bedrooms": null,
+        "rooms_total": null,
+        "bathrooms": 2.0,
+        "area_sqm": 55.7414,
+        "property_type": "Single Family",
+        "building_type": "Apartment",
+        "description": "",
+        "extras": {
+          "mls_number": "C14257864"
+        }
+      },
+      "commutes": [
+        {
+          "destination_index": 0,
+          "commute": {
+            "duration_seconds": 1800,
+            "duration_minutes": 30.0,
+            "transfers": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 420
+              },
+              {
+                "mode": "SUBWAY",
+                "name": "1 Line 1 (Yonge-University)",
+                "duration_seconds": 900
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 480
+              }
+            ],
+            "summary": "walk + 1 Line 1 (Yonge-University)"
+          }
+        },
+        {
+          "destination_index": 1,
+          "commute": {
+            "duration_seconds": 1620,
+            "duration_minutes": 27.0,
+            "transfers": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 420
+              },
+              {
+                "mode": "SUBWAY",
+                "name": "1 Line 1 (Yonge-University)",
+                "duration_seconds": 780
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 420
+              }
+            ],
+            "summary": "walk + 1 Line 1 (Yonge-University)"
+          }
+        }
+      ],
+      "score_seconds": 1710.0,
+      "score_minutes": 28.5
+    },
+    {
+      "rank": 2,
+      "listing": {
+        "id": "30595479",
+        "source": "realtorca",
+        "url": "https://www.realtor.ca/real-estate/30595479/512-95-oneida-crescent-richmond-hill-langstaff",
+        "address": {
+          "display": "512 - 95 Oneida Crescent, Richmond Hill",
+          "country": "CA",
+          "region": "Ontario",
+          "city": "Richmond Hill",
+          "postal_code": "L4B0B1",
+          "unit": null
+        },
+        "latitude": 43.8447507,
+        "longitude": -79.4271048,
+        "rent": {
+          "amount": 2500.0,
+          "currency": "CAD",
+          "period": "month"
+        },
+        "bedrooms": null,
+        "rooms_total": null,
+        "bathrooms": 2.0,
+        "area_sqm": 55.7414,
+        "property_type": "Single Family",
+        "building_type": "Apartment",
+        "description": "",
+        "extras": {
+          "mls_number": "N14257866"
+        }
+      },
+      "commutes": [
+        {
+          "destination_index": 0,
+          "commute": {
+            "duration_seconds": 2940,
+            "duration_minutes": 49.0,
+            "transfers": 0,
+            "legs": [
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 720
+              },
+              {
+                "mode": "BUS",
+                "name": "61 Richmond Hill",
+                "duration_seconds": 2100
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 120
+              }
+            ],
+            "summary": "walk + 61 Richmond Hill"
+          }
+        },
+        {
+          "destination_index": 1,
+          "commute": {
+            "duration_seconds": 3840,
+            "duration_minutes": 64.0,
+            "transfers": 2,
+            "legs": [
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 720
+              },
+              {
+                "mode": "BUS",
+                "name": "61 Richmond Hill",
+                "duration_seconds": 2100
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 300
+              },
+              {
+                "mode": "SUBWAY",
+                "name": "1 Line 1 (Yonge-University)",
+                "duration_seconds": 60
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 120
+              },
+              {
+                "mode": "TRAM",
+                "name": "504 King",
+                "duration_seconds": 0
+              },
+              {
+                "mode": "WALK",
+                "name": "",
+                "duration_seconds": 540
+              }
+            ],
+            "summary": "walk + 61 Richmond Hill + 1 Line 1 (Yonge-University) + 504 King"
+          }
+        }
+      ],
+      "score_seconds": 3390.0,
+      "score_minutes": 56.5
+    }
+  ],
+  "recorded_at": "2026-12-15",
+  "sources": [
+    "RealtyAPI / Realtor.ca",
+    "Transitous / MOTIS",
+    "OpenStreetMap"
+  ],
+  "request_count": 7
+}

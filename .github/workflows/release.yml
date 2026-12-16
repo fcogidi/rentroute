@@ -1,0 +1,110 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --group dev --no-group docs
+      - name: Verify tag matches package version
+        run: |
+          version="$(uv run python -c 'import rentroute; print(rentroute.__version__)')"
+          test "v${version}" = "${GITHUB_REF_NAME}" || {
+            echo "Tag ${GITHUB_REF_NAME} does not match package version v${version}" >&2
+            exit 1
+          }
+      - run: uv run python -m pytest -q
+      - run: uv run ruff check src tests examples docs/examples
+      - run: uv run ruff format --check src tests examples docs/examples
+      - run: uv run mypy
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - name: Smoke test built wheel
+        run: |
+          uv venv /tmp/rentroute-wheel --python 3.12
+          uv pip install --python /tmp/rentroute-wheel/bin/python --no-index --no-deps dist/*.whl
+          /tmp/rentroute-wheel/bin/rentroute --version
+          /tmp/rentroute-wheel/bin/python -m rentroute --version
+          /tmp/rentroute-wheel/bin/rentroute providers
+          /tmp/rentroute-wheel/bin/python - <<'PY'
+          from importlib.resources import files
+
+          assert files("rentroute.schemas").joinpath("result-v1.json").is_file()
+          assert files("rentroute.schemas").joinpath("providers-v1.json").is_file()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  github-release:
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="docs/release-notes/${GITHUB_REF_NAME#v}.md"
+          args=(--title "RentRoute ${GITHUB_REF_NAME#v}" --verify-tag)
+          if [ -f "$notes" ]; then
+            args+=(--notes-file "$notes")
+          else
+            args+=(--generate-notes)
+          fi
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            args+=(--prerelease)
+          fi
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz "${args[@]}"
+          fi
+
+  publish-pypi:
+    if: ${{ !contains(github.ref_name, '-') }}
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/rentroute/
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/

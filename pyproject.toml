@@ -1,0 +1,91 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rentroute"
+version = "0.1.0"
+description = "Rank rental listings by scheduled door-to-door public-transit commute time."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "RentRoute contributors" }]
+keywords = ["rentals", "transit", "commute", "house-hunting", "relocation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=2,<3"]
+
+[project.scripts]
+rentroute = "rentroute.cli:main"
+rentroute-mcp = "rentroute.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/rentroute/rentroute"
+Repository = "https://github.com/rentroute/rentroute"
+Issues = "https://github.com/rentroute/rentroute/issues"
+Documentation = "https://rentroute.github.io/rentroute/"
+
+[project.entry-points."rentroute.sources"]
+realtorca = "rentroute.providers.realtorca:RealtorCaSource"
+idealista = "rentroute.providers.idealista:IdealistaSource"
+
+[project.entry-points."rentroute.geocoders"]
+transitous = "rentroute.providers.transitous:TransitousGeocoder"
+
+[project.entry-points."rentroute.routers"]
+transitous = "rentroute.providers.transitous:TransitousRouter"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rentroute"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: tests that build and install packages in a temporary environment"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_return_any = true
+warn_unused_ignores = true
+files = ["src/rentroute"]
+
+[[tool.mypy.overrides]]
+module = ["mcp.*", "jsonschema.*"]
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+  "build>=1.2",
+  "hatchling",
+  "jsonschema>=4.20",
+  "mcp>=2,<3",
+  "mypy>=1.10",
+  "pre-commit>=4",
+  "pytest>=8",
+  "ruff>=0.9",
+  "tzdata>=2024.1",
+]
+docs = ["mkdocs-material>=9"]

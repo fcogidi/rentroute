@@ -1,0 +1,26 @@
+[
+  {
+    "type": "STOP",
+    "name": "Toronto Union Station",
+    "lat": 43.644154,
+    "lon": -79.37746999999999,
+    "country": "CA",
+    "tz": "America/Toronto"
+  },
+  {
+    "type": "STOP",
+    "name": "Union Station",
+    "lat": 43.64519500000001,
+    "lon": -79.3806,
+    "country": "CA",
+    "tz": "America/Toronto"
+  },
+  {
+    "type": "PLACE",
+    "name": "Union Station",
+    "lat": 43.6456411,
+    "lon": -79.3801068,
+    "country": "CA",
+    "tz": "America/Toronto"
+  }
+]

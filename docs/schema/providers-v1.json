@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rentroute.github.io/rentroute/schema/providers-v1.json",
+  "title": "RentRoute provider list v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "providers"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "providers"
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provider"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "required": [
+        "name",
+        "api_version",
+        "description",
+        "config",
+        "optional_config",
+        "env",
+        "markets",
+        "provides_coordinates",
+        "area_unit",
+        "attribution",
+        "experimental"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "api_version": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "config": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "optional_config": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "env": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provides_coordinates": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "area_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "experimental": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "kind",
+        "name",
+        "metadata",
+        "error"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "sources",
+            "geocoders",
+            "routers"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/metadata"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

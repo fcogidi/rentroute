@@ -1,0 +1,27 @@
+site_name: RentRoute
+site_description: Rank rental listings by scheduled public-transit commute time.
+site_url: https://rentroute.github.io/rentroute/
+repo_url: https://github.com/rentroute/rentroute
+repo_name: rentroute/rentroute
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - CLI: cli.md
+  - Python API: python.md
+  - MCP: mcp.md
+  - Providers: providers.md
+  - JSON schema: schema.md
+  - Behavior: behavior.md
+  - Services: services.md
+  - Development: development.md
+  - Releasing: releasing.md
+  - Release notes: release-notes/0.1.0.md
+  - Architecture: ARCHITECTURE.md
+  - License: license.md

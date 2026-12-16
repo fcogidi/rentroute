@@ -1,0 +1,683 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rentroute.github.io/rentroute/schema/result-v1.json",
+  "title": "RentRoute result v1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/search_result"
+    },
+    {
+      "$ref": "#/$defs/plan_result"
+    }
+  ],
+  "$defs": {
+    "address": {
+      "type": "object",
+      "required": [
+        "display",
+        "country",
+        "region",
+        "city",
+        "postal_code",
+        "unit"
+      ],
+      "properties": {
+        "display": {
+          "type": "string"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "postal_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "commute": {
+      "type": "object",
+      "required": [
+        "duration_seconds",
+        "duration_minutes",
+        "transfers",
+        "legs",
+        "summary"
+      ],
+      "properties": {
+        "duration_seconds": {
+          "type": "integer"
+        },
+        "duration_minutes": {
+          "type": "number"
+        },
+        "transfers": {
+          "type": "integer"
+        },
+        "legs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/leg"
+          }
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "destination_commute": {
+      "type": "object",
+      "required": [
+        "destination_index",
+        "commute"
+      ],
+      "properties": {
+        "destination_index": {
+          "type": "integer"
+        },
+        "commute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/commute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "destination_input": {
+      "type": "object",
+      "required": [
+        "query",
+        "label",
+        "weight"
+      ],
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "geo_point": {
+      "type": "object",
+      "required": [
+        "name",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "issue": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "listing_id",
+        "destination_index"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "destination_index": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "leg": {
+      "type": "object",
+      "required": [
+        "mode",
+        "name",
+        "duration_seconds"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "duration_seconds": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "listing": {
+      "type": "object",
+      "required": [
+        "id",
+        "source",
+        "url",
+        "address",
+        "latitude",
+        "longitude",
+        "rent",
+        "bedrooms",
+        "rooms_total",
+        "bathrooms",
+        "area_sqm",
+        "property_type",
+        "building_type",
+        "description",
+        "extras"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "latitude": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "longitude": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rent": {
+          "$ref": "#/$defs/money"
+        },
+        "bedrooms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rooms_total": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "bathrooms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "area_sqm": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "property_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "building_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency",
+        "period"
+      ],
+      "properties": {
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "period": {
+          "enum": [
+            "week",
+            "month",
+            "year",
+            "unknown"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "plan_result": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "status",
+        "origin",
+        "destination",
+        "departure",
+        "commute",
+        "errors",
+        "attributions"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "cancelled"
+          ]
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/geo_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destination": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/geo_point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "departure": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commute": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/commute"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "attributions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "location",
+        "country",
+        "destinations",
+        "depart",
+        "date",
+        "timezone",
+        "max_rent",
+        "rent_currency",
+        "min_bedrooms",
+        "min_bathrooms",
+        "min_area",
+        "min_area_unit",
+        "property_type",
+        "keywords",
+        "max_commute_minutes",
+        "limit",
+        "max_pages",
+        "aggregation",
+        "route_call_cap"
+      ],
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "country": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/destination_input"
+          }
+        },
+        "depart": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "max_rent": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rent_currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "min_bedrooms": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "min_bathrooms": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_area": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_area_unit": {
+          "enum": [
+            "sqm",
+            "sqft",
+            null
+          ]
+        },
+        "property_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_commute_minutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "max_pages": {
+          "type": "integer"
+        },
+        "aggregation": {
+          "enum": [
+            "weighted_mean",
+            "worst"
+          ]
+        },
+        "route_call_cap": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "ranked_listing": {
+      "type": "object",
+      "required": [
+        "rank",
+        "listing",
+        "commutes",
+        "score_seconds",
+        "score_minutes"
+      ],
+      "properties": {
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "listing": {
+          "$ref": "#/$defs/listing"
+        },
+        "commutes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/destination_commute"
+          }
+        },
+        "score_seconds": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "score_minutes": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "resolved_destination": {
+      "type": "object",
+      "required": [
+        "query",
+        "label",
+        "weight",
+        "name",
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weight": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "search_result": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "kind",
+        "status",
+        "query",
+        "destinations",
+        "counts",
+        "errors",
+        "warnings",
+        "attributions",
+        "ranked"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "search"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "error",
+            "cancelled"
+          ]
+        },
+        "query": {
+          "$ref": "#/$defs/query"
+        },
+        "destinations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolved_destination"
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/issue"
+          }
+        },
+        "attributions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ranked": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ranked_listing"
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

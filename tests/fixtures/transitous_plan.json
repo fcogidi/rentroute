@@ -1,0 +1,151 @@
+{
+  "itineraries": [
+    {
+      "duration": 2520,
+      "startTime": "2026-12-20T09:23:00Z",
+      "endTime": "2026-12-20T10:05:00Z",
+      "transfers": 1,
+      "legs": [
+        {
+          "mode": "WALK",
+          "duration": 840,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "START"
+          },
+          "to": {
+            "name": "Bloor St West at Ossington Ave"
+          }
+        },
+        {
+          "mode": "BUS",
+          "duration": 600,
+          "routeShortName": "300",
+          "routeLongName": "Bloor-Danforth",
+          "displayName": "300",
+          "from": {
+            "name": "Bloor St West at Ossington Ave"
+          },
+          "to": {
+            "name": "Bloor St East at Yonge St East Side"
+          }
+        },
+        {
+          "mode": "WALK",
+          "duration": 120,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "Bloor St East at Yonge St East Side"
+          },
+          "to": {
+            "name": "Yonge St at Bloor St West - Bloor Station"
+          }
+        },
+        {
+          "mode": "BUS",
+          "duration": 600,
+          "routeShortName": "320",
+          "routeLongName": "Yonge",
+          "displayName": "320",
+          "from": {
+            "name": "Yonge St at Bloor St West - Bloor Station"
+          },
+          "to": {
+            "name": "Bay St at Front St West South Side - Union Station"
+          }
+        },
+        {
+          "mode": "WALK",
+          "duration": 240,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "Bay St at Front St West South Side - Union Station"
+          },
+          "to": {
+            "name": "END"
+          }
+        }
+      ]
+    },
+    {
+      "duration": 2520,
+      "startTime": "2026-12-20T09:38:00Z",
+      "endTime": "2026-12-20T10:20:00Z",
+      "transfers": 1,
+      "legs": [
+        {
+          "mode": "WALK",
+          "duration": 840,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "START"
+          },
+          "to": {
+            "name": "Bloor St West at Ossington Ave"
+          }
+        },
+        {
+          "mode": "BUS",
+          "duration": 600,
+          "routeShortName": "300",
+          "routeLongName": "Bloor-Danforth",
+          "displayName": "300",
+          "from": {
+            "name": "Bloor St West at Ossington Ave"
+          },
+          "to": {
+            "name": "Bloor St East at Yonge St East Side"
+          }
+        },
+        {
+          "mode": "WALK",
+          "duration": 120,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "Bloor St East at Yonge St East Side"
+          },
+          "to": {
+            "name": "Yonge St at Bloor St West - Bloor Station"
+          }
+        },
+        {
+          "mode": "BUS",
+          "duration": 600,
+          "routeShortName": "320",
+          "routeLongName": "Yonge",
+          "displayName": "320",
+          "from": {
+            "name": "Yonge St at Bloor St West - Bloor Station"
+          },
+          "to": {
+            "name": "Bay St at Front St West South Side - Union Station"
+          }
+        },
+        {
+          "mode": "WALK",
+          "duration": 240,
+          "routeShortName": null,
+          "routeLongName": null,
+          "displayName": null,
+          "from": {
+            "name": "Bay St at Front St West South Side - Union Station"
+          },
+          "to": {
+            "name": "END"
+          }
+        }
+      ]
+    }
+  ],
+  "direct": []
+}

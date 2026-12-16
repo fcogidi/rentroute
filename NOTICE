@@ -1,0 +1,23 @@
+RentRoute
+Copyright 2026 RentRoute contributors
+
+This product includes software and data integrations with third-party services.
+The Apache-2.0 license applies to RentRoute source code only. It does not change
+the terms of those services.
+
+- Realtor.ca data is accessed through RealtyAPI. RealtyAPI and Realtor.ca have
+  their own terms and attribution requirements.
+- Idealista data is accessed through RealtyAPI. RealtyAPI describes its
+  Idealista endpoint as unofficial. Idealista has its own terms.
+- Transitous is a community-run service built on MOTIS. Transitous asks
+  applications to identify themselves with an application name, version, and
+  contact, to credit <https://transitous.org/sources/>, to credit
+  OpenStreetMap contributors, and to use the service lightly. The hosted
+  Transitous API is intended for open-source, non-commercial, light-resource
+  projects; commercial users must use another router or operate an appropriate
+  routing service.
+- OpenStreetMap data is © OpenStreetMap contributors and is available under the
+  Open Database License. See <https://www.openstreetmap.org/copyright>.
+
+RentRoute does not include a hosted proxy, analytics, or any paid project
+infrastructure.

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --group dev --no-group docs
+      - run: uv run python -m pytest -q
+      - run: uv run ruff check src tests examples
+      - run: uv run ruff format --check src tests examples
+      - run: uv run mypy
+
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --group dev --no-group docs
+      - run: uv run python -m pytest -q tests/unit
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --group dev --no-group docs
+      - run: uv build
+      - name: Smoke test built wheel
+        run: |
+          uv venv /tmp/rentroute-wheel --python 3.12
+          uv pip install --python /tmp/rentroute-wheel/bin/python --no-index --no-deps dist/*.whl
+          /tmp/rentroute-wheel/bin/rentroute --version
+          /tmp/rentroute-wheel/bin/python -m rentroute --version
+          /tmp/rentroute-wheel/bin/rentroute providers

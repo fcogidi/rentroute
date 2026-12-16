@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentRoute recorded demonstration</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem auto; max-width: 1000px; padding: 0 1rem; color: #1f2937; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  .meta { color: #4b5563; margin-bottom: 1.5rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; border-bottom: 1px solid #d1d5db; padding: .5rem; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+<h1>RentRoute recorded demonstration</h1>
+<p class="meta" id="meta">Loading recorded result...</p>
+<table>
+  <thead>
+    <tr><th>#</th><th>Score</th><th>Commutes</th><th>Rent</th><th>Beds / rooms</th><th>Area</th><th>Address</th><th>Route</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+<p class="meta" id="footer"></p>
+<script src="render.js"></script>
+</body>
+</html>
