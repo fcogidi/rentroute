@@ -53,6 +53,19 @@ jobs:
           assert files("rentroute.schemas").joinpath("result-v1.json").is_file()
           assert files("rentroute.schemas").joinpath("providers-v1.json").is_file()
           PY
+      - name: Smoke test MCPB provider discovery
+        run: |
+          uv run --directory build/mcpb python - <<'PY'
+          from rentroute.api.discovery import list_providers
+
+          names = {(item.kind, item.name) for item in list_providers()}
+          assert {
+              ("sources", "realtorca"),
+              ("sources", "idealista"),
+              ("geocoders", "transitous"),
+              ("routers", "transitous"),
+          } <= names
+          PY
       - uses: actions/upload-artifact@v7
         with:
           name: distributions

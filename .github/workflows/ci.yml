@@ -81,6 +81,19 @@ jobs:
           assert manifest["manifest_version"] == "0.4"
           assert manifest["server"]["type"] == "uv"
           assert manifest["server"]["entry_point"] in names
-          assert "rentroute/mcp_server.py" in names
+          assert "src/rentroute/mcp_server.py" in names
           assert "pyproject.toml" in names
+          PY
+      - name: Smoke test MCPB provider discovery
+        run: |
+          uv run --directory build/mcpb python - <<'PY'
+          from rentroute.api.discovery import list_providers
+
+          names = {(item.kind, item.name) for item in list_providers()}
+          assert {
+              ("sources", "realtorca"),
+              ("sources", "idealista"),
+              ("geocoders", "transitous"),
+              ("routers", "transitous"),
+          } <= names
           PY

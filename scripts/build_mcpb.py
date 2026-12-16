@@ -72,7 +72,7 @@ def build_bundle(output_dir: Path) -> Path:
         ".mcpbignore",
     ):
         shutil.copy2(TEMPLATE_DIR / name, stage / name)
-    _copy_package(stage / "rentroute")
+    _copy_package(stage / "src" / "rentroute")
 
     manifest = json.loads((stage / "manifest.json").read_text(encoding="utf-8"))
     entry_point = manifest["server"]["entry_point"]

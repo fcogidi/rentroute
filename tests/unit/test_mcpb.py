@@ -42,9 +42,15 @@ def test_mcpb_manifest_and_runtime_metadata_match_package() -> None:
     assert manifest["privacy_policies"] == ["https://fcogidi.github.io/rentroute/services/"]
 
     project = tomllib.loads((TEMPLATE / "pyproject.toml").read_text(encoding="utf-8"))
+    root_project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["version"] == rentroute.__version__
     assert project["project"]["requires-python"] == ">=3.12"
     assert project["project"]["dependencies"] == ["mcp>=2,<3"]
+    for group in ("rentroute.sources", "rentroute.geocoders", "rentroute.routers"):
+        assert (
+            project["project"]["entry-points"][group]
+            == root_project["project"]["entry-points"][group]
+        )
 
     icon = (TEMPLATE / "icon.png").read_bytes()
     assert icon[:8] == b"\x89PNG\r\n\x1a\n"
@@ -74,6 +80,6 @@ def test_build_mcpb_creates_self_contained_uv_bundle(tmp_path: Path) -> None:
         assert "pyproject.toml" in names
         assert "server.py" in names
         assert "icon.png" in names
-        assert "rentroute/mcp_server.py" in names
-        assert "rentroute/schemas/result-v1.json" in names
+        assert "src/rentroute/mcp_server.py" in names
+        assert "src/rentroute/schemas/result-v1.json" in names
         assert not any("__pycache__" in name or name.endswith((".pyc", ".pyo")) for name in names)
