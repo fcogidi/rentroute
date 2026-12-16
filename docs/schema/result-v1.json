@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://rentroute.github.io/rentroute/schema/result-v1.json",
+  "$id": "https://fcogidi.github.io/rentroute/schema/result-v1.json",
   "title": "RentRoute result v1",
   "oneOf": [
     {

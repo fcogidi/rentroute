@@ -37,7 +37,7 @@ rentroute-mcp = "rentroute.mcp_server:main"
 Homepage = "https://github.com/rentroute/rentroute"
 Repository = "https://github.com/rentroute/rentroute"
 Issues = "https://github.com/rentroute/rentroute/issues"
-Documentation = "https://rentroute.github.io/rentroute/"
+Documentation = "https://fcogidi.github.io/rentroute/"
 
 [project.entry-points."rentroute.sources"]
 realtorca = "rentroute.providers.realtorca:RealtorCaSource"
@@ -81,7 +81,7 @@ dev = [
   "build>=1.2",
   "hatchling",
   "jsonschema>=4.20",
-  "mcp>=2,<3",
+  "mcp>=2.2.0,<3",
   "mypy>=1.10",
   "pre-commit>=4",
   "pytest>=8",

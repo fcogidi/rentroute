@@ -16,7 +16,7 @@ analytics, or paid project infrastructure.
 - [Time, cache, budget, and failures](behavior.md): behavior callers can rely on.
 - [Market coverage, attribution, and service policies](services.md).
 - [Architecture](ARCHITECTURE.md).
-- [Recorded static demonstration](https://rentroute.github.io/rentroute/showcase/).
+- [Recorded static demonstration](https://fcogidi.github.io/rentroute/showcase/).
 
 ## Scope
 
