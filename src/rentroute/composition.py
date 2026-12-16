@@ -54,7 +54,7 @@ def user_agent(env: Mapping[str, str] | None = None) -> str:
     override = values.get("RENTROUTE_USER_AGENT")
     if override:
         return override
-    contact = values.get("RENTROUTE_CONTACT") or "https://github.com/rentroute/rentroute"
+    contact = values.get("RENTROUTE_CONTACT") or "https://github.com/fcogidi/rentroute"
     return f"RentRoute/{__version__} (contact: {contact})"
 
 

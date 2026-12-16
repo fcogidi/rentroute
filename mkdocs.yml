@@ -1,7 +1,7 @@
 site_name: RentRoute
 site_description: Rank rental listings by scheduled public-transit commute time.
 site_url: https://fcogidi.github.io/rentroute/
-repo_url: https://github.com/rentroute/rentroute
+repo_url: https://github.com/fcogidi/rentroute
 repo_name: rentroute/rentroute
 
 theme:

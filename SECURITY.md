@@ -9,7 +9,7 @@ is the current supported line.
 
 Report suspected vulnerabilities privately through GitHub Security Advisories:
 
-<https://github.com/rentroute/rentroute/security/advisories/new>
+<https://github.com/fcogidi/rentroute/security/advisories/new>
 
 Include the affected version, reproduction steps, and the impact. Do not open a
 public issue for a vulnerability report.

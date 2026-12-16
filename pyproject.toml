@@ -34,9 +34,9 @@ rentroute = "rentroute.cli:main"
 rentroute-mcp = "rentroute.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/rentroute/rentroute"
-Repository = "https://github.com/rentroute/rentroute"
-Issues = "https://github.com/rentroute/rentroute/issues"
+Homepage = "https://github.com/fcogidi/rentroute"
+Repository = "https://github.com/fcogidi/rentroute"
+Issues = "https://github.com/fcogidi/rentroute/issues"
 Documentation = "https://fcogidi.github.io/rentroute/"
 
 [project.entry-points."rentroute.sources"]
