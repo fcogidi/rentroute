@@ -1,0 +1,71 @@
+{
+  "manifest_version": "0.4",
+  "name": "rentroute",
+  "display_name": "RentRoute",
+  "version": "0.1.0",
+  "description": "Rank rental listings by scheduled door-to-door public-transit commute time.",
+  "long_description": "RentRoute searches rental listings, resolves destinations, and ranks homes by scheduled public-transit commute time. Add a RealtyAPI key to search listings; plan_commute works without one. Queries run locally and are sent only to the configured data and routing providers.",
+  "author": {
+    "name": "RentRoute contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fcogidi/rentroute"
+  },
+  "homepage": "https://github.com/fcogidi/rentroute",
+  "documentation": "https://fcogidi.github.io/rentroute/mcp/",
+  "support": "https://github.com/fcogidi/rentroute/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "server.py"],
+      "env": {
+        "REALTYAPI_KEY": "${user_config.realtyapi_key}",
+        "RENTROUTE_CONTACT": "${user_config.rentroute_contact}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "search_rentals",
+      "description": "Rank rental listings by scheduled public-transit commute time."
+    },
+    {
+      "name": "plan_commute",
+      "description": "Plan one scheduled public-transit commute between an origin and destination."
+    },
+    {
+      "name": "list_providers",
+      "description": "List installed listing sources, geocoders, and routers."
+    }
+  ],
+  "keywords": ["rentals", "transit", "commute", "housing", "relocation"],
+  "license": "Apache-2.0",
+  "privacy_policies": ["https://fcogidi.github.io/rentroute/services/"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.12"
+    }
+  },
+  "user_config": {
+    "realtyapi_key": {
+      "type": "string",
+      "title": "RealtyAPI key",
+      "description": "Required for search_rentals. Create a free key at https://www.realtyapi.io/. Plan_commute does not need it.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "rentroute_contact": {
+      "type": "string",
+      "title": "Transitous contact",
+      "description": "A real email address or URL included in Transitous requests. Recommended before using routing.",
+      "required": false,
+      "default": ""
+    }
+  }
+}
