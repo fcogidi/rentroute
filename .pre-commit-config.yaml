@@ -47,6 +47,7 @@ repos:
         args: ["--config-file=pyproject.toml", "--show-error-codes", "--pretty"]
         types_or: [python, pyi]
         exclude: tests|projects
+        additional_dependencies: ["mcp>=2,<3"]
 
   - repo: local
     hooks:

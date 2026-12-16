@@ -1,0 +1,5 @@
+[default]
+extend-ignore-words-re = [
+  "(?i)^calle$",
+  "(?i)^onl$",
+]
