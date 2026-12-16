@@ -98,12 +98,21 @@ and the minimal examples in [`examples/custom_providers.py`](examples/custom_pro
 
 ## MCP
 
+Run the optional local MCP server without installing it into a project:
+
 ```bash
-pip install 'rentroute[mcp]'
+uvx --from 'rentroute[mcp]' rentroute-mcp
 ```
 
-Configure your MCP client to run `rentroute-mcp` (or `python -m rentroute.mcp_server`) locally with `REALTYAPI_KEY` in its environment.
-The server exposes `search_rentals`, `plan_commute`, and `list_providers`, returns concise model-facing text by default, and supports complete JSON text and structured output. See the [MCP guide](docs/mcp.md).
+The equivalent `pip` install is `pip install 'rentroute[mcp]'`, which installs
+`rentroute-mcp`; `python -m rentroute.mcp_server` is also available. Configure
+Claude Code, Claude Desktop, Cursor, or Pi with `REALTYAPI_KEY` in the server
+environment. The [MCP guide](docs/mcp.md) has copy-paste configurations for each
+client and instructions for the one-click Claude Desktop `.mcpb` bundle
+attached to [releases](https://github.com/fcogidi/rentroute/releases/latest).
+The server exposes `search_rentals`, `plan_commute`, and `list_providers`,
+returns concise model-facing text by default, and supports complete JSON text
+and structured output.
 
 ## Release
 

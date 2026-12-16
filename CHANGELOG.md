@@ -3,6 +3,15 @@
 All notable changes to RentRoute are recorded here. The project follows
 semantic versioning for public Python and JSON interfaces after release.
 
+## Unreleased
+
+### Added
+
+- One-click Claude Desktop MCPB bundle built with the MCPB 0.4 UV runtime.
+- Copy-paste `uvx` configuration examples for Claude Code, Claude Desktop,
+  Cursor, and Pi in the MCP guide.
+- `.mcpb` bundle artifact in the release workflow.
+
 ## 0.1.0 - 2026-12-15
 
 Initial public release.

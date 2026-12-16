@@ -1,25 +1,48 @@
 # MCP setup
 
 The MCP server is optional. It runs locally over stdio and never needs a remote
-RentRoute service.
+RentRoute service. These configurations work in local clients such as Claude
+Desktop, Claude Code, Cursor, and Pi. Claude and ChatGPT on the web need a
+remote MCP server, which RentRoute does not provide.
+
+## Fast install with uvx
+
+With `uv` installed, no checkout or manual virtual environment is needed:
+
+```bash
+uvx --from 'rentroute[mcp]' rentroute-mcp
+```
+
+`uvx` caches an isolated environment and resolves the package on first launch.
+The equivalent `pip` install is:
 
 ```bash
 pip install 'rentroute[mcp]'
 ```
 
-The package installs the `rentroute-mcp` command. If you prefer a module entry
-point, use `python -m rentroute.mcp_server`.
+That installs the `rentroute-mcp` command. If you prefer a module entry point,
+use `python -m rentroute.mcp_server`.
 
-## Local client configuration
+## Client configuration
 
-Example for an MCP client that accepts a command, arguments, and environment:
+All configurations below launch the same local stdio server. Replace the
+placeholder values. `REALTYAPI_KEY` is required for `search_rentals`;
+`plan_commute` works without it. Set `RENTROUTE_CONTACT` to a real email
+address or URL for Transitous. `RENTROUTE_CACHE_DIR` remains available when
+`--cache-dir` is not passed. Prefer a local secret mechanism over shell history,
+and avoid putting credentials in process arguments where local process listings
+could expose them.
+
+### Shared JSON entry
+
+Claude Desktop, Cursor, and Pi accept the same `mcpServers` entry:
 
 ```json
 {
   "mcpServers": {
     "rentroute": {
-      "command": "rentroute-mcp",
-      "args": ["--cache-dir", "/home/you/.cache/rentroute"],
+      "command": "uvx",
+      "args": ["--from", "rentroute[mcp]", "rentroute-mcp"],
       "env": {
         "REALTYAPI_KEY": "rt_your_key",
         "RENTROUTE_CONTACT": "you@example.com"
@@ -29,11 +52,80 @@ Example for an MCP client that accepts a command, arguments, and environment:
 }
 ```
 
-`RENTROUTE_CACHE_DIR` remains available when `--cache-dir` is not passed. For
-`plan_commute`, `REALTYAPI_KEY` is not required. For `search_rentals`, provide
-the listing source credential through the server environment. Prefer a local
-secret mechanism over shell history and avoid putting credentials in process
-arguments where local process listings could expose them.
+If a desktop app cannot find `uvx`, replace `command` with the absolute path
+reported by `which uvx` on macOS or Linux, or `where uvx` on Windows.
+
+### Claude Code
+
+Add the server from a terminal:
+
+```bash
+claude mcp add \
+  --env REALTYAPI_KEY=rt_your_key \
+  --env RENTROUTE_CONTACT=you@example.com \
+  --transport stdio rentroute \
+  -- uvx --from 'rentroute[mcp]' rentroute-mcp
+```
+
+The command writes to local scope by default. Add `--scope user` before the
+`--` separator to make the server available in every project. For a project
+configuration, put the shared JSON entry in `.mcp.json` at the repository root.
+
+### Claude Desktop
+
+Add the shared JSON entry to `claude_desktop_config.json`:
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+
+Quit and reopen Claude Desktop after editing the file.
+
+For a one-click install, download `rentroute-<version>.mcpb` from
+[GitHub Releases](https://github.com/fcogidi/rentroute/releases/latest).
+Double-click the file, or open **Settings > Extensions > Advanced settings >
+Install Extension** and select it. The bundle uses the MCPB 0.4 UV runtime, so
+Claude Desktop installs Python and the `mcp` package on first launch. Enter the
+RealtyAPI key and Transitous contact in the extension settings. The bundle
+requires a Claude Desktop version with MCPB 0.4 UV runtime support.
+
+To build the bundle from a checkout:
+
+```bash
+uv run python scripts/build_mcpb.py
+```
+
+This writes `dist/rentroute-<version>.mcpb`.
+
+### Cursor
+
+Add the shared JSON entry to `~/.cursor/mcp.json` for all projects, or to
+`.cursor/mcp.json` for one project. Reload the MCP servers from Cursor settings
+after editing the file.
+
+### Pi
+
+Add the configuration to `~/.pi/agent/mcp.json` for all projects, or to
+`.pi/mcp.json` in a trusted project. Pi expands environment variables in `env`
+values, so the same entry can read credentials from your shell environment:
+
+```json
+{
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "rentroute": {
+      "command": "uvx",
+      "args": ["--from", "rentroute[mcp]", "rentroute-mcp"],
+      "env": {
+        "REALTYAPI_KEY": "${REALTYAPI_KEY}",
+        "RENTROUTE_CONTACT": "${RENTROUTE_CONTACT}"
+      }
+    }
+  }
+}
+```
+
+Run `pi mcp list` to check the connection. Project configuration is read only
+after project trust is granted.
 
 ## Trusted server configuration
 
