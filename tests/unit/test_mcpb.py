@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import configparser
+import importlib.metadata
 import json
 import struct
 import subprocess
@@ -12,10 +14,16 @@ import rentroute
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATE = ROOT / "mcpb"
+PROVIDER_GROUPS = ("rentroute.sources", "rentroute.geocoders", "rentroute.routers")
 
 
 def _manifest() -> dict:
     return json.loads((TEMPLATE / "manifest.json").read_text(encoding="utf-8"))
+
+
+def _root_entry_points() -> dict:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    return {group: project["entry-points"][group] for group in PROVIDER_GROUPS}
 
 
 def test_mcpb_manifest_and_runtime_metadata_match_package() -> None:
@@ -42,15 +50,10 @@ def test_mcpb_manifest_and_runtime_metadata_match_package() -> None:
     assert manifest["privacy_policies"] == ["https://fcogidi.github.io/rentroute/services/"]
 
     project = tomllib.loads((TEMPLATE / "pyproject.toml").read_text(encoding="utf-8"))
-    root_project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["version"] == rentroute.__version__
     assert project["project"]["requires-python"] == ">=3.12"
     assert project["project"]["dependencies"] == ["mcp>=2,<3"]
-    for group in ("rentroute.sources", "rentroute.geocoders", "rentroute.routers"):
-        assert (
-            project["project"]["entry-points"][group]
-            == root_project["project"]["entry-points"][group]
-        )
+    assert "build-system" not in project
 
     icon = (TEMPLATE / "icon.png").read_bytes()
     assert icon[:8] == b"\x89PNG\r\n\x1a\n"
@@ -82,4 +85,24 @@ def test_build_mcpb_creates_self_contained_uv_bundle(tmp_path: Path) -> None:
         assert "icon.png" in names
         assert "src/rentroute/mcp_server.py" in names
         assert "src/rentroute/schemas/result-v1.json" in names
+        dist_info = f"src/rentroute-{rentroute.__version__}.dist-info"
+        assert f"{dist_info}/METADATA" in names
+        assert f"{dist_info}/entry_points.txt" in names
+        entry_points = configparser.ConfigParser()
+        entry_points.read_string(archive.read(f"{dist_info}/entry_points.txt").decode())
+        expected = _root_entry_points()
+        for group in PROVIDER_GROUPS:
+            assert dict(entry_points[group]) == expected[group]
         assert not any("__pycache__" in name or name.endswith((".pyc", ".pyo")) for name in names)
+
+    stage_src = ROOT / "build" / "mcpb" / "src"
+    distributions = [
+        distribution
+        for distribution in importlib.metadata.distributions(path=[str(stage_src)])
+        if distribution.metadata["Name"] == "rentroute"
+    ]
+    assert len(distributions) == 1
+    installed = {(entry.group, entry.name): entry.value for entry in distributions[0].entry_points}
+    for group, entries in _root_entry_points().items():
+        for name, value in entries.items():
+            assert installed[(group, name)] == value

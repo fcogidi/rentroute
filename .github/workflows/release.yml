@@ -56,6 +56,10 @@ jobs:
       - name: Smoke test MCPB provider discovery
         run: |
           uv run --directory build/mcpb python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          sys.path.insert(0, str(Path("src").resolve()))
           from rentroute.api.discovery import list_providers
 
           names = {(item.kind, item.name) for item in list_providers()}

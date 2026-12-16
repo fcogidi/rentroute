@@ -55,6 +55,34 @@ def _copy_package(destination: Path) -> None:
     )
 
 
+def _write_dist_info(stage: Path, version: str) -> None:
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    dist_info = stage / "src" / f"rentroute-{version}.dist-info"
+    dist_info.mkdir(parents=True)
+    metadata = [
+        "Metadata-Version: 2.1",
+        "Name: rentroute",
+        f"Version: {version}",
+        f"Summary: {project['description']}",
+        f"Requires-Python: {project['requires-python']}",
+        "",
+    ]
+    (dist_info / "METADATA").write_text("\n".join(metadata), encoding="utf-8")
+
+    sections: list[str] = []
+    scripts = project.get("scripts", {})
+    if scripts:
+        sections.append("[console_scripts]")
+        sections.extend(f"{name} = {value}" for name, value in sorted(scripts.items()))
+        sections.append("")
+    for group, entries in sorted(project.get("entry-points", {}).items()):
+        sections.append(f"[{group}]")
+        sections.extend(f"{name} = {value}" for name, value in sorted(entries.items()))
+        sections.append("")
+    (dist_info / "entry_points.txt").write_text("\n".join(sections), encoding="utf-8")
+    (dist_info / "INSTALLER").write_text("mcpb\n", encoding="utf-8")
+
+
 def build_bundle(output_dir: Path) -> Path:
     version = _read_version()
     _check_template_versions(version)
@@ -73,6 +101,7 @@ def build_bundle(output_dir: Path) -> Path:
     ):
         shutil.copy2(TEMPLATE_DIR / name, stage / name)
     _copy_package(stage / "src" / "rentroute")
+    _write_dist_info(stage, version)
 
     manifest = json.loads((stage / "manifest.json").read_text(encoding="utf-8"))
     entry_point = manifest["server"]["entry_point"]

@@ -82,11 +82,16 @@ jobs:
           assert manifest["server"]["type"] == "uv"
           assert manifest["server"]["entry_point"] in names
           assert "src/rentroute/mcp_server.py" in names
+          assert "src/rentroute-0.1.0.dist-info/entry_points.txt" in names
           assert "pyproject.toml" in names
           PY
       - name: Smoke test MCPB provider discovery
         run: |
           uv run --directory build/mcpb python - <<'PY'
+          from pathlib import Path
+          import sys
+
+          sys.path.insert(0, str(Path("src").resolve()))
           from rentroute.api.discovery import list_providers
 
           names = {(item.kind, item.name) for item in list_providers()}
