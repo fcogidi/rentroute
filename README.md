@@ -3,9 +3,8 @@
 RentRoute ranks rental listings by scheduled door-to-door public-transit commute time. It requires CPython 3.12 or newer. It ships as a Python library, a local CLI, and an optional local MCP server.
 You supply your own third-party API credentials. RentRoute does not run a hosted proxy and does not include analytics.
 
-## Status
-
-This is a personal project, developed primarily for personal use with substantial help from an AI coding agent. It is published as-is as a technical artifact. There is no promise of maintenance, support, or future releases.
+> [!WARNING]
+> This is a personal project, developed primarily for personal use with substantial help from an AI coding agent. It is published as-is as a technical artifact. There is no promise of maintenance, support, or future releases.
 
 ## Quickstart
 
