@@ -12,13 +12,13 @@ Before the first tag:
    the source. The `Docs` workflow deploys the site and copies `showcase/` to
    `/showcase/`.
 2. Enable private vulnerability reporting so the security advisory link in
-   [`SECURITY.md`](https://github.com/rentroute/rentroute/blob/main/SECURITY.md) works.
+   [`SECURITY.md`](https://github.com/fcogidi/rentroute/blob/main/SECURITY.md) works.
 3. In the repository environment settings, create an environment named `pypi`
    and require manual approval for deployments. The release workflow uses it
    for PyPI trusted publishing.
 4. In PyPI, configure a trusted publisher or pending trusted publisher for the
    project `rentroute` with these values:
-   - Owner: `rentroute`
+   - Owner: `fcogidi`
    - Repository: `rentroute`
    - Workflow name: `release.yml`
    - Environment name: `pypi`
@@ -31,10 +31,12 @@ token in repository secrets.
 
 ## Pre-release checks
 
-Choose the next version and update both version locations:
+Choose the next version and update all version locations:
 
 - `pyproject.toml` under `[project] version`
 - `src/rentroute/__init__.py` under `__version__`
+- `mcpb/manifest.json` under `version`
+- `mcpb/pyproject.toml` under `[project] version`
 
 Update `CHANGELOG.md` with the release date and public changes. Add or update a
 versioned release notes file at `docs/release-notes/<version>.md`. Keep the
@@ -49,6 +51,7 @@ uv run ruff check src tests examples docs/examples
 uv run ruff format --check src tests examples docs/examples
 uv run mypy
 uv build
+uv run python scripts/build_mcpb.py
 ```
 
 Smoke-test the built wheel in a clean environment:
@@ -61,11 +64,11 @@ uv pip install --python /tmp/rentroute-wheel/bin/python --no-index --no-deps dis
 /tmp/rentroute-wheel/bin/rentroute providers
 ```
 
-Inspect `dist/` for the wheel, source distribution, packaged schemas, license,
-and absence of credentials, tests, or bytecode. Keep detailed qualification
-records outside the public repository; record public request counts and
-limitations in the changelog or release notes when provider or routing behavior
-changed. Live checks use user-supplied free-tier credentials and must not run in
+Inspect `dist/` for the wheel, source distribution, MCPB bundle, packaged
+schemas, license, and absence of credentials, tests, or bytecode. Keep detailed
+qualification records outside the public repository; record public request
+counts and limitations in the changelog or release notes when provider or
+routing behavior changed. Live checks use user-supplied free-tier credentials and must not run in
 CI.
 
 Review the release notes, changelog, and open issues before creating the tag.
@@ -84,9 +87,9 @@ The tag-triggered `Release` workflow:
 
 1. Verifies that the tag matches the package version.
 2. Runs the test suite, Ruff, formatting, and mypy.
-3. Builds the wheel and source distribution and smoke-tests the wheel in a
-   clean environment.
-4. Uploads the distributions as workflow artifacts.
+3. Builds the wheel, source distribution, and Claude Desktop MCPB bundle, and
+   smoke-tests the wheel in a clean environment.
+4. Uploads the distributions and MCPB bundle as workflow artifacts.
 5. Creates the GitHub release using `docs/release-notes/<version>.md`, or
    generated notes when no versioned notes file exists. Tags containing a
    hyphen, such as `v0.1.0rc1`, are marked as prereleases.
@@ -95,8 +98,8 @@ The tag-triggered `Release` workflow:
 
 After the workflow completes, verify:
 
-- The GitHub release has both `rentroute-<version>-py3-none-any.whl` and
-  `rentroute-<version>.tar.gz`.
+- The GitHub release has `rentroute-<version>-py3-none-any.whl`,
+  `rentroute-<version>.tar.gz`, and `rentroute-<version>.mcpb`.
 - The PyPI project page shows the same version and the `mcp` extra.
 - The GitHub Pages deployment from `main` shows the release notes, schema links,
   provider guide, and service policies.
